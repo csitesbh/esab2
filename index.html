@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="intro-on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ESAB Brasil | Conceito de redesign por CS Sites</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/800.css">
+<meta name="description" content="Conceito de redesign do site da ESAB Brasil, com abertura interativa de solda, loja online e seção de inteligência artificial. Proposta da CS Sites.">
+<meta property="og:title" content="ESAB Brasil | Conceito de redesign por CS Sites">
+<meta property="og:description" content="Faça uma solda para entrar no site. Proposta de melhorias da CS Sites.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://csitesbh.github.io/esab-prototipo/img/previa.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- ===================== ANIMAÇÃO DE ABERTURA ===================== -->
+<div id="intro" tabindex="-1" role="dialog" aria-modal="true" aria-label="Abertura interativa: faça uma solda para entrar no site" hidden>
+  <canvas id="intro-canvas" aria-hidden="true"></canvas>
+  <span class="intro-marca-topo">Conceito CS Sites</span>
+  <div class="intro-hint" id="intro-hint" aria-live="polite"></div>
+  <div class="intro-reveal" id="intro-reveal">
+    <p class="reveal-q">Você sabe qual é a referência em soldagem?</p>
+    <div class="reveal-brand" data-logo="grande">ESAB</div>
+    <p class="reveal-sub">Desde 1904, quando inventamos o eletrodo revestido.</p>
+    <button class="btn btn-amarelo" id="intro-enter">Entrar no site</button>
+  </div>
+  <button class="intro-skip" id="intro-skip">Pular animação</button>
+</div>
+
+<!-- ===================== SITE ===================== -->
+<div class="faixa-conceito">Conceito de redesign criado pela CS Sites para apresentação à ESAB. Esta não é a versão oficial do site.</div>
+
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="logo" href="#inicio" data-logo="topo" aria-label="ESAB, ir para o início">ESAB</a>
+    <nav class="nav" id="nav" aria-label="Menu principal">
+      <div class="item-sub" id="item-produtos">
+        <button aria-expanded="false" aria-controls="sub-produtos">Produtos
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <div class="sub" id="sub-produtos">
+          <a href="#loja" data-filtro="maquinas"><strong>Máquinas de solda</strong><span>Inversoras portáteis, MIG, TIG e multiprocesso</span></a>
+          <a href="#loja" data-filtro="eletrodos"><strong>Eletrodos</strong><span>Linha OK para aço carbono, inox e ferro fundido</span></a>
+          <a href="#loja" data-filtro="arames"><strong>Arames e varetas</strong><span>Tubulares, sólidos e varetas TIG</span></a>
+          <a href="#loja" data-filtro="tochas"><strong>Tochas e acessórios</strong><span>MIG, TIG, porta-eletrodos e garras</span></a>
+          <a href="#loja" data-filtro="protecao"><strong>Proteção</strong><span>Máscaras de escurecimento automático e EPI</span></a>
+          <a href="#ia"><strong>Automação e robótica</strong><span>Cobots, software de solda e IA</span></a>
+        </div>
+      </div>
+      <a href="#industrias">Indústrias</a>
+      <a href="#ia">Soldagem com IA</a>
+      <a href="#videos">Universidade ESAB</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#historia">Sobre a ESAB</a>
+    </nav>
+    <div class="topo-acoes">
+      <a class="link-onde" href="#onde-comprar">Onde comprar</a>
+      <button class="btn-carrinho" id="abrir-carrinho" aria-label="Abrir carrinho">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span class="rotulo">Carrinho</span><span class="contador" id="contador">0</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="display">Do primeiro eletrodo revestido ao robô que enxerga a junta.</h1>
+        <p class="lead">A ESAB inventou o eletrodo revestido em 1904 e hoje leva inteligência artificial para o arco. No caminho, equipou estaleiros, montadoras, refinarias e serralherias do mundo inteiro.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-amarelo" href="#loja">Comprar na loja online</a>
+          <a class="btn btn-linha" href="#ia">Conhecer a ESAB com IA</a>
+        </div>
+        <button class="link-sutil hero-replay" data-rever>Ver a abertura de novo</button>
+      </div>
+      <figure class="hero-fig">
+        <img data-img="bantamHero" alt="Máquina de solda inversora portátil Bantam, amarela e preta">
+        <figcaption>Bantam 3.2: inversora portátil, 160 A, bivolt automática.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="cordao" aria-hidden="true"></div>
+
+  <!-- IMAGENS QUE TROCAM AO ROLAR -->
+  <section class="cinema" id="cinema" aria-label="A ESAB pelo mundo">
+    <div class="cinema-palco">
+      <div class="cinema-quadro ativo" data-fundo="0" role="img" aria-label="Arco de solda com faíscas sobre chapas de aço"></div>
+      <div class="cinema-quadro" data-fundo="1" role="img" aria-label="Galpão industrial com pontos de solda acesos"></div>
+      <div class="cinema-quadro" data-fundo="2" role="img" aria-label="Casco de navio em construção com soldas acesas ao entardecer"></div>
+      <div class="cinema-veu"></div>
+      <div class="wrap cinema-textos">
+        <div class="cinema-texto ativo"><p class="cinema-grande">Desde 1904</p><p class="cinema-sub">Oscar Kjellberg inventou o eletrodo revestido e fundou a ESAB, em Gotemburgo, na Suécia.</p></div>
+        <div class="cinema-texto"><p class="cinema-grande">28+ fábricas no mundo</p><p class="cinema-sub">E mais de 40 marcas. A ESAB é líder em tecnologia de fabricação.</p></div>
+        <div class="cinema-texto"><p class="cinema-grande">Do estaleiro à montadora</p><p class="cinema-sub">Em 1920, o ESAB IV foi o primeiro navio totalmente soldado classificado pelo Lloyd's.</p></div>
+      </div>
+      <div class="cinema-pontos" aria-hidden="true"><span class="ativo"></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="sec destaques" id="produtos">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 class="titulo">Para quem solda todo dia</h2>
+        <p class="lead">A inversora que vai na caçamba e os eletrodos que levam as iniciais do homem que inventou o eletrodo revestido.</p>
+      </div>
+
+      <article class="destaque">
+        <div class="destaque-img"><img data-img="bantam" alt="Bantam, máquina de solda inversora portátil"></div>
+        <div>
+          <h3>Bantam</h3>
+          <p>Inversora portátil para eletrodo revestido. Liga em 127 ou 220 V e abre o arco com facilidade, dentro ou fora da oficina.</p>
+          <table class="specs">
+            <tr><th>Bantam 3.2</th><td>Bivolt automática 127/220 V: até 160 A em 220 V e 100 A em 127 V<small>Eletrodos de até 3,25 mm (E6013). Acompanha porta-eletrodo e garra.</small></td></tr>
+            <tr><th>Bantam 2.5</th><td>120 A, bivolt<small>Para eletrodos de até 2,5 mm</small></td></tr>
+            <tr><th>Processo</th><td>Eletrodo revestido (MMA)</td></tr>
+          </table>
+          <div class="acoes">
+            <button class="btn btn-escuro" data-add="bantam32">Adicionar Bantam 3.2 ao carrinho</button>
+            <a class="btn btn-linha" href="https://www.lojaesab.com.br/bantam-3-2-dual-voltage" target="_blank" rel="noopener">Comprar na Loja ESAB</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="destaque inverso">
+        <div class="destaque-img"><img data-img="eletrodo" alt="Lata de eletrodos ESAB com eletrodos revestidos ao lado"></div>
+        <div>
+          <h3>Eletrodos OK</h3>
+          <p>OK são as iniciais de Oscar Kjellberg, fundador da ESAB. A linha cobre do serviço do dia a dia às estruturas que precisam de certificação.</p>
+          <table class="specs">
+            <tr><th>OK 46.00</th><td>E6013, rutílico<small>Uso geral em todas as posições, arco fácil de abrir e reabrir</small></td></tr>
+            <tr><th>OK 48.04</th><td>E7018, básico<small>Estruturas metálicas e vasos de pressão</small></td></tr>
+            <tr><th>OK 61.30</th><td>E308, inox<small>Aço inoxidável</small></td></tr>
+          </table>
+          <div class="acoes">
+            <button class="btn btn-escuro" data-add="ok4600">Adicionar OK 46.00 ao carrinho</button>
+            <a class="btn btn-linha" href="#loja" data-filtro="eletrodos">Ver todos os eletrodos</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- LOJA -->
+  <section class="sec loja" id="loja">
+    <div class="wrap">
+      <div class="loja-topo">
+        <div class="sec-intro">
+          <h2 class="titulo">Loja online</h2>
+          <p class="lead">Monte o pedido aqui e finalize na Loja ESAB, a loja oficial, ou com um distribuidor autorizado.</p>
+        </div>
+      </div>
+      <div class="loja-ferramentas">
+        <div class="filtros" role="group" aria-label="Filtrar por categoria" id="filtros">
+          <button class="chip" data-cat="todos" aria-pressed="true">Todos</button>
+          <button class="chip" data-cat="maquinas" aria-pressed="false">Máquinas</button>
+          <button class="chip" data-cat="eletrodos" aria-pressed="false">Eletrodos</button>
+          <button class="chip" data-cat="protecao" aria-pressed="false">Proteção</button>
+        </div>
+        <label class="busca">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="sr">Buscar produto</span>
+          <input type="search" id="busca" placeholder="Buscar produto">
+        </label>
+      </div>
+      <div class="grade" id="grade" aria-live="polite"></div>
+      <p class="aviso-precos">O preço da Bantam 3.2 é o da Loja ESAB em dezembro de 2026. Os demais são referências aproximadas, só para esta demonstração.</p>
+    </div>
+  </section>
+
+  <!-- IA -->
+  <section class="sec ia" id="ia">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 class="titulo">Soldagem com inteligência artificial</h2>
+        <p class="lead">Robôs colaborativos que enxergam a junta, traçam o próprio caminho e registram cada cordão. A ESAB já trabalha assim, e está montando um time dedicado a esse futuro.</p>
+      </div>
+      <div class="ia-grid">
+        <div role="tablist" aria-label="Como o robô com IA solda" class="etapas" id="etapas">
+          <button class="etapa" role="tab" aria-selected="true" aria-controls="diag" data-step="1"><span class="n">1</span><strong>Enxergar</strong><span class="txt">Câmera e laser leem a geometria da junta, mesmo com a peça fora da posição ideal.</span></button>
+          <button class="etapa" role="tab" aria-selected="false" aria-controls="diag" data-step="2" tabindex="-1"><span class="n">2</span><strong>Planejar</strong><span class="txt">A IA gera a trajetória sozinha. Ninguém precisa ensinar cada movimento ao robô.</span></button>
+          <button class="etapa" role="tab" aria-selected="false" aria-controls="diag" data-step="3" tabindex="-1"><span class="n">3</span><strong>Soldar</strong><span class="txt">Movimento e parâmetros se ajustam enquanto o cordão avança, dentro do procedimento aprovado.</span></button>
+          <button class="etapa" role="tab" aria-selected="false" aria-controls="diag" data-step="4" tabindex="-1"><span class="n">4</span><strong>Registrar</strong><span class="txt">Cada solda fica gravada para rastreabilidade e controle de qualidade.</span></button>
+        </div>
+        <div class="diag" id="diag" role="tabpanel" data-step="1">
+          <svg viewBox="0 0 560 360" role="img" aria-labelledby="diag-tit">
+            <title id="diag-tit">Esquema: o robô lê a junta com laser, gera o caminho, solda e registra o cordão</title>
+            <defs>
+              <linearGradient id="dg-aco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b555f"/><stop offset="1" stop-color="#313942"/></linearGradient>
+              <linearGradient id="dg-laser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc8ff" stop-opacity=".05"/><stop offset="1" stop-color="#8fc8ff" stop-opacity=".4"/></linearGradient>
+              <radialGradient id="dg-arco"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#e6f2ff"/><stop offset=".6" stop-color="#8fc8ff" stop-opacity=".5"/><stop offset="1" stop-color="#8fc8ff" stop-opacity="0"/></radialGradient>
+              <mask id="m-cordao" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="360">
+                <polyline class="mask-linha" pathLength="1" points="30,222 90,216 150,220 210,230 270,233 330,227 390,219 450,215 530,220" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+              </mask>
+            </defs>
+            <rect width="560" height="360" fill="#13171c"/>
+            <rect x="30" y="120" width="500" height="200" rx="3" fill="url(#dg-aco)"/>
+            <g opacity=".18" stroke="#fff" stroke-width="1"><path d="M30 140h500M30 170h500M30 268h500M30 298h500"/></g>
+            <polyline points="30,222 90,216 150,220 210,230 270,233 330,227 390,219 450,215 530,220" fill="none" stroke="#0b0e11" stroke-width="3" stroke-linejoin="round"/>
+            <g class="g-cordao" mask="url(#m-cordao)">
+              <polyline points="30,222 90,216 150,220 210,230 270,233 330,227 390,219 450,215 530,220" fill="none" stroke="rgba(44,92,154,.5)" stroke-width="34" stroke-linejoin="round"/>
+              <polyline points="30,222 90,216 150,220 210,230 270,233 330,227 390,219 450,215 530,220" fill="none" stroke="rgba(91,63,140,.45)" stroke-width="26" stroke-linejoin="round"/>
+              <polyline points="30,222 90,216 150,220 210,230 270,233 330,227 390,219 450,215 530,220" fill="none" stroke="rgba(217,164,65,.7)" stroke-width="18" stroke-linejoin="round"/>
+              <polyline points="30,222 90,216 150,220 210,230 270,233 330,227 390,219 450,215 530,220" fill="none" stroke="#bcc4cb" stroke-width="11" stroke-linejoin="round"/>
+              <polyline points="30,222 90,216 150,220 210,230 270,233 330,227 390,219 450,215 530,220" fill="none" stroke="#727b84" stroke-width="11" stroke-dasharray="1.6 3.2" stroke-linejoin="round"/>
+            </g>
+            <g class="g-cabeca">
+              <rect x="246" y="30" width="68" height="44" rx="6" fill="#232a32" stroke="#3b444e"/>
+              <rect x="258" y="74" width="44" height="12" rx="3" fill="#FFD200"/>
+              <circle cx="268" cy="52" r="8" fill="#0b0e11" stroke="#8fc8ff" stroke-width="2"/>
+              <circle cx="294" cy="52" r="4" fill="#ff6a3c"/>
+              <text x="280" y="22" text-anchor="middle" fill="#8b96a1" font-size="12" font-family="inherit">câmera + laser</text>
+            </g>
+            <g class="g-laser">
+              <polygon points="280,86 258,233 302,233" fill="url(#dg-laser)"/>
+              <ellipse cx="270" cy="233" rx="22" ry="5" fill="#8fc8ff" opacity=".5"/>
+              <path d="M270 200v66" stroke="#bfe0ff" stroke-width="2.5"/>
+            </g>
+            <g class="g-pontos" fill="#13171c" stroke="#8fc8ff" stroke-width="2">
+              <circle cx="90" cy="216" r="4.5"/><circle cx="150" cy="220" r="4.5"/><circle cx="210" cy="230" r="4.5"/><circle cx="270" cy="233" r="4.5"/><circle cx="330" cy="227" r="4.5"/><circle cx="390" cy="219" r="4.5"/><circle cx="450" cy="215" r="4.5"/>
+            </g>
+            <g class="g-plano">
+              <polyline class="plano-linha" points="30,206 90,200 150,204 210,214 270,217 330,211 390,203 450,199 518,203" fill="none" stroke="#FFD200" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="514,196 530,203 514,210" fill="#FFD200"/>
+              <text x="40" y="192" fill="#FFD200" font-size="13" font-family="inherit">trajetória gerada pela IA</text>
+            </g>
+            <g class="g-tocha">
+              <circle cx="530" cy="220" r="34" fill="url(#dg-arco)"/>
+            </g>
+            <g class="g-registro">
+              <g fill="#2f8a57"><circle cx="120" cy="190" r="11"/><circle cx="300" cy="200" r="11"/><circle cx="470" cy="186" r="11"/></g>
+              <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M115 190l3.5 3.5 6.5-7"/><path d="M295 200l3.5 3.5 6.5-7"/><path d="M465 186l3.5 3.5 6.5-7"/></g>
+              <rect x="306" y="252" width="212" height="92" rx="6" fill="#0e1216" stroke="#3b444e"/>
+              <text x="322" y="276" fill="#fff" font-size="15" font-weight="700" font-family="inherit">Cordão 0427 aprovado</text>
+              <text x="322" y="298" fill="#c9d0d7" font-size="12.5" font-family="inherit">Junta identificada</text>
+              <text x="322" y="316" fill="#c9d0d7" font-size="12.5" font-family="inherit">Trajetória dentro da tolerância</text>
+              <text x="322" y="334" fill="#c9d0d7" font-size="12.5" font-family="inherit">Parâmetros dentro do procedimento</text>
+            </g>
+          </svg>
+          <p class="diag-legenda">Esquema simplificado inspirado no funcionamento do ROBBI AI, cobot de solda da ESAB.</p>
+        </div>
+      </div>
+
+      <div class="ia-fatos">
+        <article class="fato">
+          <span class="quando">Lançado em outubro de 2026</span>
+          <h3>ROBBI AI</h3>
+          <p>Cobot de solda MIG e TIG com IA física. Identifica a junta com câmera e laser, gera o caminho de solda e processa a IA no próprio equipamento.</p>
+          <a href="https://www.engineering.com/esab-introduces-ai-cobot-for-adaptive-mig-and-tig-welding/" target="_blank" rel="noopener">Ler a reportagem</a>
+        </article>
+        <article class="fato">
+          <span class="quando">Desde abril de 2026</span>
+          <h3>EVA, assistente virtual</h3>
+          <p>Assistente com IA criado pela ESAB para levar conhecimento técnico a funcionários e clientes, em escala global.</p>
+          <a href="https://esabcorporation.com/newsroom/eva-how-ebx-is-scaling-intelligence-through-a-virtual-assistant/" target="_blank" rel="noopener">Conhecer a EVA</a>
+        </article>
+        <article class="fato">
+          <span class="quando">Plataforma digital</span>
+          <h3>WeldCloud</h3>
+          <p>Software da ESAB para dados e documentação de soldagem. O WeldCloud Notes encontra PQRs, WPSs e qualificações em minutos.</p>
+          <a href="https://esab.com/br/sam_pt/products-solutions/product/robotics/software/weldcloud-notes/" target="_blank" rel="noopener">Ver o WeldCloud Notes</a>
+        </article>
+      </div>
+
+      <div class="nucleo">
+        <div>
+          <span class="tag-validar">Nome oficial e escopo a confirmar com a área responsável</span>
+          <h3>Um núcleo de IA aplicada à soldagem</h3>
+          <p>A ESAB está estruturando uma área dedicada a criar instrumentação, dados, produtos e treinamento para que robôs e sistemas de IA executem soldas com a qualidade de um soldador qualificado. É a soldagem se preparando para trabalhar lado a lado com máquinas inteligentes.</p>
+        </div>
+        <div class="acoes">
+          <a class="btn btn-amarelo" href="#onde-comprar">Falar com o time de IA</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDÚSTRIAS -->
+  <section class="sec industrias" id="industrias">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 class="titulo">Indústrias que atendemos</h2>
+        <p class="lead">A ESAB nasceu resolvendo o reparo de navios. Hoje está em praticamente todo lugar onde se junta metal.</p>
+      </div>
+      <div class="lista-ind">
+        <div class="ind"><h3>Naval e offshore</h3><p>Em 1920, o ESAB IV foi o primeiro navio totalmente soldado a ser classificado pelo Lloyd's.</p></div>
+        <div class="ind"><h3>Automotiva</h3><p>Arames de baixo silício e soldagem robotizada para linhas de produção.</p></div>
+        <div class="ind"><h3>Óleo, gás e petroquímica</h3><p>Consumíveis para aços especiais, inox e ligas resistentes à corrosão.</p></div>
+        <div class="ind"><h3>Dutos</h3><p>Soluções para soldagem de tubulação em campo e em fábrica.</p></div>
+        <div class="ind"><h3>Energia eólica</h3><p>Arco submerso de alta produtividade para torres e estruturas.</p></div>
+        <div class="ind"><h3>Máquinas e mineração</h3><p>Equipamentos móveis, revestimento duro e recuperação de peças.</p></div>
+        <div class="ind"><h3>Nuclear e GNL</h3><p>Processos e materiais para aplicações de exigência máxima.</p></div>
+        <div class="ind"><h3>Reparo e manutenção</h3><p>Da serralheria do bairro à parada de manutenção da indústria.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÍDEOS -->
+  <section class="sec videos" id="videos">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 class="titulo">Universidade ESAB em vídeo</h2>
+        <p class="lead">Técnica, produtos e novidades do canal oficial da ESAB no YouTube. Dá para assistir aqui mesmo.</p>
+      </div>
+      <div class="grade-videos" id="grade-videos"></div>
+    </div>
+  </section>
+
+  <!-- NOTÍCIAS -->
+  <section class="sec noticias" id="noticias">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 class="titulo">Notícias</h2>
+        <p class="lead">O que está mudando na soldagem, com a ESAB e com o setor.</p>
+      </div>
+      <ul class="lista-noticias">
+        <li class="noticia">
+          <time datetime="2026-10">out. 2026</time>
+          <div><h3><a href="https://www.engineering.com/esab-introduces-ai-cobot-for-adaptive-mig-and-tig-welding/" target="_blank" rel="noopener">ESAB apresenta o ROBBI AI, cobot com IA para MIG e TIG</a></h3>
+          <p>O sistema identifica a junta, gera o caminho de solda sozinho e se adapta a peças com encaixe variável.</p></div>
+          <span class="fonte">engineering.com</span>
+        </li>
+        <li class="noticia">
+          <time datetime="2026">2026</time>
+          <div><h3><a href="https://www.marinelink.com/amp/news/esab-launches-new-products-fabtech-542307" target="_blank" rel="noopener">Os lançamentos da ESAB na FABTECH 2026</a></h3>
+          <p>Mais de uma dúzia de produtos, incluindo sistemas para alumínio, a máscara Sentinel A70 Flip e soluções da alemã EWM.</p></div>
+          <span class="fonte">MarineLink</span>
+        </li>
+        <li class="noticia">
+          <time datetime="2026-08">ago. 2026</time>
+          <div><h3><a href="https://www.aws.org/magazines-and-media/welding-journal/physical-ai-enables-adaptive-welding-automation/" target="_blank" rel="noopener">IA física deixa a automação de solda adaptativa</a></h3>
+          <p>Robôs passam a lidar com variação de encaixe, peças deslocadas e condições reais de produção.</p></div>
+          <span class="fonte">Welding Journal (AWS)</span>
+        </li>
+        <li class="noticia">
+          <time datetime="2026-06">jun. 2026</time>
+          <div><h3><a href="https://esab.com/au/apc_en/about/news-folder/esab-next-lp17/" target="_blank" rel="noopener">ESAB Next LP17: novidades em soldagem, robótica e fluxos digitais</a></h3>
+          <p>Nova leva de recursos do programa de lançamentos ESAB Next.</p></div>
+          <span class="fonte">esab.com</span>
+        </li>
+        <li class="noticia">
+          <time datetime="2026-04">abr. 2026</time>
+          <div><h3><a href="https://esabcorporation.com/newsroom/eva-how-ebx-is-scaling-intelligence-through-a-virtual-assistant/" target="_blank" rel="noopener">EVA leva a inteligência da ESAB a funcionários e clientes</a></h3>
+          <p>A assistente virtual com IA nasceu na área de excelência operacional da empresa.</p></div>
+          <span class="fonte">ESAB Corporation</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="sec historia" id="historia">
+    <div class="wrap">
+      <div class="sec-intro">
+        <h2 class="titulo">Mais de 120 anos de solda</h2>
+        <p class="lead">A história da ESAB é, em boa parte, a história da própria soldagem.</p>
+      </div>
+      <ol class="linha-tempo">
+        <li class="marco"><span class="ano">1904</span><p>Oscar Kjellberg cria o primeiro eletrodo revestido em Gotemburgo, na Suécia, e funda a ESAB.</p></li>
+        <li class="marco"><span class="ano">1920</span><p>O ESAB IV é o primeiro navio totalmente soldado classificado pelo Lloyd's.</p></li>
+        <li class="marco"><span class="ano">1921</span><p>A ESAB passa a fabricar as próprias máquinas de solda.</p></li>
+        <li class="marco"><span class="ano">2014</span><p>A compra da Victor Technologies amplia a linha de corte e controle de gases.</p></li>
+        <li class="marco"><span class="ano">2022</span><p>A ESAB Corporation se torna independente, com ações na Bolsa de Nova York.</p></li>
+        <li class="marco"><span class="ano">2026</span><p>Chega o ROBBI AI, cobot de solda com inteligência artificial.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="cordao" aria-hidden="true"></div>
+
+  <!-- ONDE COMPRAR -->
+  <section class="sec onde" id="onde-comprar">
+    <div class="wrap onde-grid">
+      <div>
+        <h2 class="titulo">Onde comprar</h2>
+        <p class="lead">Comprando com um distribuidor autorizado você tem atendimento e suporte de fábrica para todos os produtos ESAB.</p>
+        <form class="form-cep" id="form-cep" novalidate>
+          <div class="campo">
+            <label for="cep">Seu CEP</label>
+            <input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+          </div>
+          <button class="btn btn-escuro" type="submit">Buscar distribuidor</button>
+        </form>
+        <p class="saida-cep" id="saida-cep" aria-live="polite"></p>
+      </div>
+      <div class="canais">
+        <a class="canal" href="https://www.lojaesab.com.br/" target="_blank" rel="noopener"><strong>Loja ESAB, a loja oficial</strong><span>Máquinas, consumíveis, tochas e EPI direto da ESAB</span></a>
+        <a class="canal" href="tel:08007013722"><strong>SAC 0800 701 3722</strong><span>Dúvidas, pedidos e suporte técnico</span></a>
+        <a class="canal" href="#loja"><strong>Loja online deste site</strong><span>Monte o carrinho e receba o orçamento</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="suporte">
+  <div class="wrap">
+    <div class="rodape-grid">
+      <div>
+        <a class="logo" href="#inicio" data-logo="rodape">ESAB</a>
+        <span class="sac">0800 701 3722</span>
+        <p>ESAB Indústria e Comércio Ltda.<br>Contagem, Minas Gerais</p>
+      </div>
+      <div><h4>Produtos</h4><ul>
+        <li><a href="#loja" data-filtro="maquinas">Máquinas de solda</a></li>
+        <li><a href="#loja" data-filtro="eletrodos">Eletrodos</a></li>
+        <li><a href="#loja" data-filtro="arames">Arames e varetas</a></li>
+        <li><a href="#loja" data-filtro="tochas">Tochas</a></li>
+        <li><a href="#loja" data-filtro="protecao">Proteção</a></li></ul></div>
+      <div><h4>Suporte</h4><ul>
+        <li><a href="#suporte">Manuais de produtos</a></li>
+        <li><a href="#suporte">Garantia</a></li>
+        <li><a href="#suporte">Certificações</a></li>
+        <li><a href="#suporte">Fichas de segurança</a></li>
+        <li><a href="#onde-comprar">Fale com a ESAB</a></li></ul></div>
+      <div><h4>Universidade ESAB</h4><ul>
+        <li><a href="#videos">Cursos</a></li>
+        <li><a href="#videos">Artigos</a></li>
+        <li><a href="#videos">Vídeos</a></li>
+        <li><a href="#videos">Webinars</a></li>
+        <li><a href="#videos">Apostilas de treinamento</a></li></ul></div>
+      <div><h4>Empresa</h4><ul>
+        <li><a href="#historia">Sobre a ESAB</a></li>
+        <li><a href="#historia">História</a></li>
+        <li><a href="#noticias">Sala de imprensa</a></li>
+        <li><a href="#suporte">Carreiras</a></li>
+        <li><a href="#suporte">Ética e compliance</a></li></ul></div>
+    </div>
+    <div class="rodape-base">
+      <span>© 2026 ESAB. Conceito de redesign desenvolvido pela CS Sites.</span>
+      <button class="link-sutil" data-rever>Rever a animação de abertura</button>
+    </div>
+  </div>
+</footer>
+
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-label="Carrinho de compras" aria-hidden="true">
+  <div class="gaveta-topo"><h2 id="gaveta-titulo">Seu carrinho</h2><button class="fechar" id="fechar-gaveta" aria-label="Fechar carrinho">×</button></div>
+  <div class="gaveta-corpo" id="gaveta-corpo"></div>
+  <div class="gaveta-pe" id="gaveta-pe"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="assistente" id="assistente">
+  <div class="assist-painel" id="assist-painel" role="dialog" aria-label="Assistente virtual ESAB" hidden>
+    <div class="assist-topo"><strong>Assistente ESAB</strong><span>Demonstração</span><button class="fechar" id="assist-fechar" aria-label="Fechar assistente">×</button></div>
+    <div class="assist-msgs" id="assist-msgs" aria-live="polite"></div>
+    <div class="assist-opcoes" id="assist-opcoes"></div>
+    <p class="assist-nota">Respostas prontas para a demonstração. Na versão final, pode usar a IA da ESAB.</p>
+  </div>
+  <button class="assist-botao" id="assist-botao" aria-label="Abrir o assistente virtual" aria-expanded="false">
+    <span class="assist-icone" data-assist-icone><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="#181D23"/><circle cx="9" cy="10.5" r="1.3" fill="#FFD200"/><circle cx="12" cy="10.5" r="1.3" fill="#FFD200"/><circle cx="15" cy="10.5" r="1.3" fill="#FFD200"/></svg></span>
+    <span class="assist-rotulo">Fale com o assistente</span>
+  </button>
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
